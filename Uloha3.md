@@ -44,15 +44,6 @@ Mezi jednotlivými kroky skript vždy vypíše aktuální stav aliasů, takže j
 ### Kompletní řešení (`aliasy.ps1`)
 
 ```powershell
-# Úloha 2: Aliasy np (notepad.exe) a ct (control.exe)
-#   1. Vytvoření aliasů
-#   2. Záloha do JSON a do XML
-#   3. Smazání a obnova z JSON
-#   4. Smazání a obnova z XML
-#
-# Aliasy se vytvářejí v globálním scope, aby po doběhnutí skriptu zůstaly
-# k dispozici i v aktuální relaci PowerShellu.
-
 $nazvy      = 'np', 'ct'
 $slozka     = $PSScriptRoot
 $jsonSoubor = Join-Path $slozka 'aliasy.json'
