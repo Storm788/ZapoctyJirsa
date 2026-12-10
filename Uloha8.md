@@ -1,4 +1,3 @@
-
 # Úloha 8 - Monitorování schránky (clipboardu) a odolnost správce hesel
 
 ## Zadání
