@@ -18,20 +18,98 @@
 
 ## Řešení
 
-Dva samostatné skripty. Oba umí pracovat s textem předaným na příkazovém řádku
-i zadaným interaktivně v terminálu.
-
 | Skript | Úkol |
 |--------|------|
 | [`palindrom.ps1`](palindrom.ps1) | Ověří, zda je zadaný text palindrom |
 | [`text-statistiky.ps1`](text-statistiky.ps1) | Počet znaků (s mezerami i bez), samohlásek a slov |
 
 ```powershell
-pwsh -File ./palindrom.ps1                        # testovací příklady + interaktivní režim
-pwsh -File ./palindrom.ps1 "Kobyla má malý bok"   # jen jeden text
+# Úloha 3.1: Ověření, zda je zadaný text palindrom.
+# Palindrom = text, který se čte stejně zepředu i zezadu (bez ohledu na
+# velikost písmen, mezery, interpunkci a diakritiku).
 
-pwsh -File ./text-statistiky.ps1 "Nějaký text"    # text z příkazového řádku
-pwsh -File ./text-statistiky.ps1                  # interaktivní režim
+param(
+    [string]$Text
+)
+
+# Odstranění diakritiky (á -> a, ř -> r, ě -> e …) pomocí Unicode normalizace.
+function Remove-Diakritika {
+    param([string]$Vstup)
+
+    $normalizovany = $Vstup.Normalize([Text.NormalizationForm]::FormD)
+    $sb = [System.Text.StringBuilder]::new()
+
+    foreach ($znak in $normalizovany.ToCharArray()) {
+        $kategorie = [Globalization.CharUnicodeInfo]::GetUnicodeCategory($znak)
+        if ($kategorie -ne [Globalization.UnicodeCategory]::NonSpacingMark) {
+            [void]$sb.Append($znak)
+        }
+    }
+    return $sb.ToString().Normalize([Text.NormalizationForm]::FormC)
+}
+
+# Normalizace: malá písmena, bez diakritiky, jen písmena a číslice.
+function Get-NormalizovanyText {
+    param([string]$Vstup)
+    $bezDiakritiky = Remove-Diakritika $Vstup
+    return ($bezDiakritiky.ToLower() -replace '[^\p{L}\p{Nd}]', '')
+}
+
+function Test-Palindrom {
+    param([string]$Vstup)
+
+    $cisty = Get-NormalizovanyText $Vstup
+    $znaky = $cisty.ToCharArray()
+    [array]::Reverse($znaky)
+    $obraceny = -join $znaky
+    return ($cisty -eq $obraceny)
+}
+
+function Show-Vysledek {
+    param([string]$Vstup)
+
+    $cisty       = Get-NormalizovanyText $Vstup
+    $jePalindrom = Test-Palindrom $Vstup
+
+    if ($jePalindrom) {
+        Write-Host ("  [ANO] '{0}' je palindrom." -f $Vstup) -ForegroundColor Green
+    } else {
+        Write-Host ("  [NE]  '{0}' NENÍ palindrom." -f $Vstup) -ForegroundColor Red
+    }
+    Write-Host ("        normalizovaně: {0}" -f $cisty) -ForegroundColor DarkGray
+}
+
+# --- Pokud byl text předán parametrem, otestuj jen ten ---
+if ($PSBoundParameters.ContainsKey('Text')) {
+    Show-Vysledek $Text
+    return
+}
+
+# --- Testovací příklady ze zadání ---
+$testy = @(
+    'Jelenovi pivo nelej',
+    'Kobyla má malý bok',
+    'Kupředu udeř puk',
+    'Dal kopat Ota poklad',
+    'Toto není palindrom'   # protipříklad
+)
+
+Write-Host '=== Testovací příklady ===' -ForegroundColor Cyan
+foreach ($t in $testy) {
+    Show-Vysledek $t
+}
+
+# --- Interaktivní zadání od uživatele ---
+Write-Host ''
+$zadany = Read-Host 'Zadejte vlastní text (Enter přeskočí)'
+while (-not [string]::IsNullOrWhiteSpace($zadany)) {
+    Write-Host ''
+    Show-Vysledek $zadany
+    Write-Host ''
+    $zadany = Read-Host 'Zadejte další text (Enter ukončí)'
+}
+Write-Host 'Hotovo.' -ForegroundColor Cyan
+
 ```
 
 ---
@@ -93,6 +171,85 @@ function Test-Palindrom {
 ### Zadání
 Programu v terminálu předám text a on vypíše: počet znaků **s mezerami** i **bez mezer**,
 počet **samohlásek** a počet **slov**.
+
+### Kód
+```text-statistiky
+# Úloha 3.2: Statistiky zadaného textu.
+# Vypíše:
+#   - počet znaků s mezerami
+#   - počet znaků bez mezer
+#   - počet samohlásek (včetně českých s diakritikou)
+#   - počet slov
+#
+# Text lze předat jako argument(y) na příkazovém řádku, nebo zadat interaktivně.
+
+param(
+    [Parameter(Position = 0, ValueFromRemainingArguments = $true)]
+    [string[]]$Text
+)
+
+# Samohlásky včetně českých znaků s diakritikou (malá i velká).
+$samohlasky = 'aáeéěiíoóuúůyýAÁEÉĚIÍOÓUÚŮYÝ'
+
+function Get-Statistiky {
+    param([string]$Vstup)
+
+    $znakySMezerami = $Vstup.Length
+    $znakyBezMezer  = ($Vstup -replace '\s', '').Length
+
+    $pocetSamohlasek = 0
+    foreach ($znak in $Vstup.ToCharArray()) {
+        if ($samohlasky.Contains($znak)) { $pocetSamohlasek++ }
+    }
+
+    # Slova = skupiny neprázdných znaků oddělené bílými znaky.
+    $slova     = $Vstup -split '\s+' | Where-Object { $_ -ne '' }
+    $pocetSlov = @($slova).Count
+
+    return [PSCustomObject]@{
+        Text           = $Vstup
+        ZnakySMezerami = $znakySMezerami
+        ZnakyBezMezer  = $znakyBezMezer
+        Samohlasky     = $pocetSamohlasek
+        Slova          = $pocetSlov
+    }
+}
+
+function Show-Statistiky {
+    param([string]$Vstup)
+
+    $s = Get-Statistiky $Vstup
+
+    Write-Host '=========================================' -ForegroundColor Cyan
+    Write-Host ('Text: {0}' -f $s.Text)
+    Write-Host '-----------------------------------------'
+    Write-Host ('  Znaků s mezerami : {0}' -f $s.ZnakySMezerami)
+    Write-Host ('  Znaků bez mezer  : {0}' -f $s.ZnakyBezMezer)
+    Write-Host ('  Samohlásek       : {0}' -f $s.Samohlasky)
+    Write-Host ('  Slov             : {0}' -f $s.Slova)
+    Write-Host '=========================================' -ForegroundColor Cyan
+    Write-Host ''
+}
+
+# --- Text předán jako argument(y) na příkazovém řádku ---
+if ($Text -and $Text.Count -gt 0) {
+    Show-Statistiky ($Text -join ' ')
+    return
+}
+
+# --- Interaktivní zadání ---
+$zadany = Read-Host 'Zadejte text (Enter ukončí)'
+while (-not [string]::IsNullOrWhiteSpace($zadany)) {
+    Show-Statistiky $zadany
+    $zadany = Read-Host 'Zadejte další text (Enter ukončí)'
+}
+Write-Host 'Hotovo.' -ForegroundColor Cyan
+
+
+```
+
+---
+
 
 Testovací text:
 > „Lewis Powell působil jako právník specializující se na tabákový průmysl ve
