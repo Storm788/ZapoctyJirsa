@@ -193,11 +193,3 @@ Podadresáře (6):
 Zadej číslo / U (výš) / Q (konec): 1
 ```
 
-Chybové stavy jsou ošetřené:
-```
-Zadej číslo / U (výš) / Q (konec): 99
-Mimo rozsah: zadej 1 až 6.
-
-Zadej číslo / U (výš) / Q (konec): xyz
-Neznámá volba 'xyz'. Použij číslo, U nebo Q.
-```
