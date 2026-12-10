@@ -191,19 +191,6 @@ Skript spočítá nepoužité i uzamčené účty oběma způsoby, změří čas
 
 ### Kompletní řešení
 ```powershell
-# Úloha 4.3: Nepoužité a uzamčené účty – porovnání Get-LocalUser vs. CIM.
-#
-# Nepoužitý účet = nikdo se k němu nikdy nepřihlásil.
-#
-#   Get-LocalUser ... vlastnost LastLogon (prázdná = nikdy), ale NEMÁ
-#                     informaci o uzamčení účtu.
-#   CIM           ... Win32_UserAccount má vlastnost Lockout, ale NEMÁ
-#                     čas přihlášení; ten je ve Win32_NetworkLoginProfile
-#                     (LastLogon), takže je potřeba spojit dvě třídy.
-
-# =========================================================================
-#  1) Řešení pomocí Get-LocalUser (modul Microsoft.PowerShell.LocalAccounts)
-# =========================================================================
 $casCmdlet = Measure-Command {
     $lokalni = Get-LocalUser
 
