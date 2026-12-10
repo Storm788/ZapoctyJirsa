@@ -45,10 +45,7 @@ třídy zjistíme přes `Get-CimClass`. Umístění faxu je v zápisovatelné vl
 
 ### Kompletní řešení
 ```powershell
-# Úloha 4.1: Vlastnosti CIM třídy pro správu tiskáren a změna umístění faxu.
-#
-# Tiskárny spravuje třída Win32_Printer (namespace root/cimv2).
-# Změna umístění (Location) vyžaduje spuštění jako správce.
+
 
 [CmdletBinding(SupportsShouldProcess)]
 param(
