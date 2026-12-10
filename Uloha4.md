@@ -232,8 +232,6 @@ while (-not [string]::IsNullOrWhiteSpace($zadany)) {
     $zadany = Read-Host 'Zadejte další text (Enter ukončí)'
 }
 Write-Host 'Hotovo.' -ForegroundColor Cyan
-
-
 ```
 
 ---
