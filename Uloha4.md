@@ -169,6 +169,7 @@ Programu v terminálu předám text a on vypíše: počet znaků **s mezerami** 
 počet **samohlásek** a počet **slov**.
 
 ### Kód
+
 ```text-statistiky
 param(
     [Parameter(Position = 0, ValueFromRemainingArguments = $true)]
