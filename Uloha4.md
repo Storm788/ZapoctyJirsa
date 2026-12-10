@@ -23,6 +23,12 @@
 | [`palindrom.ps1`](palindrom.ps1) | Ověří, zda je zadaný text palindrom |
 | [`text-statistiky.ps1`](text-statistiky.ps1) | Počet znaků (s mezerami i bez), samohlásek a slov |
 
+## 4.1 – `palindrom.ps1`
+
+### Zadání
+Ověřit, že zadaný text je palindrom. Test: „Jelenovi pivo nelej", „Kobyla má malý bok",
+„Kupředu udeř puk", „Dal kopat Ota poklad", „Toto není palindrom".
+
 ```powershell
 param(
     [string]$Text
@@ -109,12 +115,6 @@ Write-Host 'Hotovo.' -ForegroundColor Cyan
 ```
 
 ---
-
-## 4.1 – `palindrom.ps1`
-
-### Zadání
-Ověřit, že zadaný text je palindrom. Test: „Jelenovi pivo nelej", „Kobyla má malý bok",
-„Kupředu udeř puk", „Dal kopat Ota poklad", „Toto není palindrom".
 
 ### Princip
 Palindrom je text, který se čte stejně zepředu i zezadu. Před porovnáním se text
