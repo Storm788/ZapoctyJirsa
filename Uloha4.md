@@ -1,4 +1,4 @@
-# Úloha 3 – Práce s řetězci v PowerShellu
+# Úloha 4 – Práce s řetězci v PowerShellu
 
 ## Zadání
 
@@ -24,10 +24,6 @@
 | [`text-statistiky.ps1`](text-statistiky.ps1) | Počet znaků (s mezerami i bez), samohlásek a slov |
 
 ```powershell
-# Úloha 3.1: Ověření, zda je zadaný text palindrom.
-# Palindrom = text, který se čte stejně zepředu i zezadu (bez ohledu na
-# velikost písmen, mezery, interpunkci a diakritiku).
-
 param(
     [string]$Text
 )
@@ -114,7 +110,7 @@ Write-Host 'Hotovo.' -ForegroundColor Cyan
 
 ---
 
-## 3.1 – `palindrom.ps1`
+## 4.1 – `palindrom.ps1`
 
 ### Zadání
 Ověřit, že zadaný text je palindrom. Test: „Jelenovi pivo nelej", „Kobyla má malý bok",
@@ -166,7 +162,7 @@ function Test-Palindrom {
 
 ---
 
-## 3.2 – `text-statistiky.ps1`
+## 4.2 – `text-statistiky.ps1`
 
 ### Zadání
 Programu v terminálu předám text a on vypíše: počet znaků **s mezerami** i **bez mezer**,
@@ -174,15 +170,6 @@ počet **samohlásek** a počet **slov**.
 
 ### Kód
 ```text-statistiky
-# Úloha 3.2: Statistiky zadaného textu.
-# Vypíše:
-#   - počet znaků s mezerami
-#   - počet znaků bez mezer
-#   - počet samohlásek (včetně českých s diakritikou)
-#   - počet slov
-#
-# Text lze předat jako argument(y) na příkazovém řádku, nebo zadat interaktivně.
-
 param(
     [Parameter(Position = 0, ValueFromRemainingArguments = $true)]
     [string[]]$Text
