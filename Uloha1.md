@@ -197,16 +197,6 @@ Christmas special offer of 2014.)" na stránce Score Board.*
 | 2 | Broken Access Control / chybějící validace | `POST /api/BasketItems` | vložení smazaného produktu do košíku |
 | 3 | Předvídatelné (padělatelné) kupóny | Z85(`MMMYY-sleva`) | vytvoření platného kupónu bez autorizace |
 
-## Náprava (doporučení)
-
-- Parametrizované dotazy / ORM místo skládání SQL z řetězců; filtr `deletedAt` vynutit
-  i pro `UNION` dotazy (resp. nepoužívat logické mazání pro produkty v nabídce).
-- Serverová validace, že přidávaný `ProductId` odkazuje na aktivní (nesmazaný) produkt
-  a že košík patří přihlášenému uživateli.
-- Kupóny generovat jako náhodné, serverově ukládané a jednorázové tokeny, ne jako
-  deterministicky odvoditelný řetězec.
-
----
 
 > **Poznámka ke kupónu ze zadání:** Kupón `OCT26-50` → `pEw8phz3^u` byl padělán přesně
 > podle zadání (říjen 2026, 50 %). Protože je ale platnost kupónu v Juice Shopu vázaná na
