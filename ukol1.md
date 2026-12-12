@@ -60,9 +60,10 @@ Authorization: Bearer eyJ0eXAiOiJKV1Qi...
 
 V odpovědi `200 OK` se objeví i hledaný produkt – **`id:10` „Christmas
 Super-Surprise-Box (2014 Edition)"** s vyplněným `deletedAt`.
-<img width="2542" height="1447" alt="Snímek obrazovky 2026-12-12 130340" src="https://github.com/user-attachments/assets/5fa05a85-be69-4ee8-9796-b2a44580256e" />
 
-![SQLi – odhalení smazaného produktu id 10]
+
+![SQLi – odhalení smazaného produktu id 10](<img width="2542" height="1447" alt="Snímek obrazovky 2026-12-12 130340" src="https://github.com/user-attachments/assets/291acf0b-cbf8-45ae-824f-97113b57be8f" />
+)
 *Snímek 01 – SQL injekce v Repeateru; v odpovědi produkt `id:10` „Christmas
 Super-Surprise-Box (2014 Edition)" s `deletedAt`.*
 
